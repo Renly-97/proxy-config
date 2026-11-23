@@ -244,33 +244,23 @@ proxy-groups:
 - { name: Emby-Preferred, type: select, proxies: [ 🇭🇰HK-Auto,🇨🇳TW-Auto,🇸🇬SG-Auto,🇺🇸US-Auto,🇯🇵JP-Auto,🇭🇰HK,🇨🇳TW,🇸🇬SG,🇺🇸US,🇯🇵JP,🌐冷门节点 ], icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/Proxy.png" }
 - { name: Emby-Backup, <<: *embybackup, filter: '(🇭🇰|港|HK|(?i)Hong|台|TW|(?i)Taiwan|🇸🇬|新加坡|狮|獅|SG|(?i)Singapore|🇺🇸|美|US|(?i)States|American)', icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/Auto.png" }
 
-# ==================== F1 / F3 同机场同编号节点合并（公司 Clash Verge 内置） ====================
-# 每组从 F1/F3 中抓取同地区、同编号节点，url-test 自动选择当前延迟更低且健康检查正常的一条。
-# expected-status: 204 可避免“流量耗尽后返回提示页”仍被误判为健康节点。
-- { name: 香港01, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*香港.*(?:\||\s)0?1$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 香港02, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*香港.*(?:\||\s)0?2$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 日本01, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*日本.*(?:\||\s)0?1$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 日本02, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*日本.*(?:\||\s)0?2$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 新加坡01, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*新加坡.*(?:\||\s)0?1$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 新加坡02, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*新加坡.*(?:\||\s)0?2$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 美国01, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*美国.*(?:\||\s)0?1$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
-- { name: 美国02, type: url-test, include-all: true, exclude-type: direct, filter: '^\[(?:F1|F3)\].*美国.*(?:\||\s)0?2$', url: "https://www.gstatic.com/generate_204", interval: 300, timeout: 5000, tolerance: 20, lazy: true, expected-status: 204, hidden: true }
+# 按订阅原始节点加载，不再按 F1/F3 或线路编号合并。
 #手动选择
-- { name: 🇭🇰HK, proxies: [ 🇭🇰HK-Auto,香港01,香港02 ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/HK02.png", <<: *use1, filter: *FilterHK, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇭🇰HK, proxies: [ 🇭🇰HK-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/HK02.png", <<: *use1, filter: *FilterHK }
 - { name: 🇨🇳TW, proxies: [ 🇨🇳TW-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/TW.png", <<: *use1, filter: *FilterTW }
-- { name: 🇯🇵JP, proxies: [ 🇯🇵JP-Auto,日本01,日本02 ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/JP.png", <<: *use1, filter: *FilterJP, exclude-filter: '^\[(?:F1|F3)\]' }
-- { name: 🇸🇬SG, proxies: [ 🇸🇬SG-Auto,新加坡01,新加坡02 ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/SG.png", <<: *use1, filter: *FilterSG, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇯🇵JP, proxies: [ 🇯🇵JP-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/JP.png", <<: *use1, filter: *FilterJP }
+- { name: 🇸🇬SG, proxies: [ 🇸🇬SG-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/SG.png", <<: *use1, filter: *FilterSG }
 # - { name:  proxies: [ 🇰🇷KR-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/KR.png", <<: *use1, filter: *FilterKR }
-- { name: 🇺🇸US, proxies: [ 🇺🇸US-Auto,美国01,美国02 ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/US.png", <<: *use1, filter: *FilterUS, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇺🇸US, proxies: [ 🇺🇸US-Auto ], icon: "https://rawstatic.com/erdongchanyo/icon/main/Policy-Country/US.png", <<: *use1, filter: *FilterUS }
 # 五个常用地区以外的节点统一手动选择；订阅更新后自动收纳，无需逐个新增国家组。
 - { name: 🌐冷门节点, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/Global.png", <<: *use1, exclude-filter: *ExcludeOT }
 #自动测速
-- { name: 🇭🇰HK-Auto, proxies: [ 香港01,香港02 ], tolerance: 20, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/HK.png", <<: *auto1, filter: *FilterHK, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇭🇰HK-Auto, tolerance: 20, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/HK.png", <<: *auto1, filter: *FilterHK }
 - { name: 🇨🇳TW-Auto, tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/TW.png", <<: *auto1, filter: *FilterTW }
-- { name: 🇯🇵JP-Auto, proxies: [ 日本01,日本02 ], tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/JP.png", <<: *auto1, filter: *FilterJP, exclude-filter: '^\[(?:F1|F3)\]' }
-- { name: 🇸🇬SG-Auto, proxies: [ 新加坡01,新加坡02 ], tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/SG.png", <<: *auto1, filter: *FilterSG, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇯🇵JP-Auto, tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/JP.png", <<: *auto1, filter: *FilterJP }
+- { name: 🇸🇬SG-Auto, tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/SG.png", <<: *auto1, filter: *FilterSG }
 # - { name:  tolerance: 30, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/KR.png", <<: *auto1, filter: *FilterKRLOW }
-- { name: 🇺🇸US-Auto, proxies: [ 美国01,美国02 ], tolerance: 50, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/US.png", <<: *auto1, filter: *FilterUS, exclude-filter: '^\[(?:F1|F3)\]' }
+- { name: 🇺🇸US-Auto, tolerance: 50, icon: "https://rawstatic.com/Koolson/Qure/master/IconSet/Color/US.png", <<: *auto1, filter: *FilterUS }
 
 # ==================== 规则集 ====================
 c1: &c1 { type: http, behavior: classical, format: yaml, interval: 604800 } #classical分流
